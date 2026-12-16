@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@theme {
+  --font-sans: "Inter", "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-paper: #ffffff;
+  --color-card: #d8d5cc;
+  --color-ink: #171719;
+  --color-sand: #a99a86;
+  --color-clay: #756052;
+  --color-umber: #474440;
+  --color-gold: #e3d1a5;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #ffffff;
+  color: #171719;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+textarea,
+button {
+  font-family: inherit;
+}
+
+.card-text {
+  scrollbar-width: none;
+}
+.card-text::-webkit-scrollbar {
+  display: none;
+}
+
+.link-handle circle {
+  transition: r 0.15s ease, fill 0.15s ease;
+}
+.link-handle:hover circle {
+  fill: #e3d1a5;
+}
+
+.chrome-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #d8d5cc;
+  background: #ffffff;
+  color: #474440;
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.chrome-btn:hover {
+  background: #d8d5cc;
+  border-color: #a99a86;
+}
+.chrome-btn[data-on="true"] {
+  background: #474440;
+  border-color: #474440;
+  color: #d8d5cc;
+}
+
+.kbd {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #474440;
+  color: #d8d5cc;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.35s ease both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid #d8d5cc;
+  border-top-color: #474440;
+  animation: spin 0.8s linear infinite;
+}
+
+.grp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(216, 213, 204, 0.12);
+  color: #d8d5cc;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.grp-btn:hover {
+  background: rgba(216, 213, 204, 0.28);
+}
+.grp-wide {
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@keyframes caret-blink {
+  0%, 55% {
+    opacity: 1;
+  }
+  56%, 100% {
+    opacity: 0;
+  }
+}
+.caret-blink {
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+
+@keyframes mic-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+.mic-pulse {
+  animation: mic-pulse 2s ease-out infinite;
+}
+
+/* ---- guide: tiny looping illustrations (slow, small, easy on the eyes) ---- */
+.g-curl {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: g-curl 2.8s ease-in-out infinite;
+}
+.g-late .g-curl {
+  animation-delay: 1.4s;
+}
+@keyframes g-curl {
+  0%, 28% { transform: scaleY(1); }
+  46%, 76% { transform: scaleY(0.3); }
+  94%, 100% { transform: scaleY(1); }
+}
+.g-bob {
+  transform-box: fill-box;
+  animation: g-bob 1.8s ease-in-out infinite;
+}
+@keyframes g-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.g-slide {
+  animation: g-slide 2.6s ease-in-out infinite;
+}
+@keyframes g-slide {
+  0%, 100% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+}
+.g-updown {
+  animation: g-updown 2.2s ease-in-out infinite;
+}
+@keyframes g-updown {
+  0%, 100% { transform: translateY(6px); }
+  50% { transform: translateY(-6px); }
+}
+.g-ring {
+  stroke-dasharray: 100;
+  animation: g-ring 2.4s linear infinite;
+}
+@keyframes g-ring {
+  0% { stroke-dashoffset: 100; }
+  80%, 100% { stroke-dashoffset: 0; }
+}
+.g-in {
+  animation: g-in 2.4s ease-in-out infinite;
+}
+@keyframes g-in {
+  0%, 100% { transform: translateX(-12px); }
+  50% { transform: translateX(3px); }
+}
+.g-tilt {
+  transform-origin: 87px 92px;
+  animation: g-tilt 2.8s ease-in-out infinite;
+}
+@keyframes g-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-17deg); }
+}
+.g-wave {
+  animation: g-wave 1.8s ease-in-out infinite;
+}
+@keyframes g-wave {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+.g-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: g-pop 2.2s ease-out infinite;
+}
+@keyframes g-pop {
+  0% { transform: scale(0); opacity: 0; }
+  22% { transform: scale(1.35); opacity: 1; }
+  36%, 82% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.g-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: g-pulse 1.7s ease-out infinite;
+}
+@keyframes g-pulse {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.g-frame {
+  transform-origin: 78px 18px;
+  animation: g-frame 2.6s ease-in-out infinite;
+}
+@keyframes g-frame {
+  0%, 12% { transform: scale(0.12); opacity: 0.4; }
+  60%, 88% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.g-sweep {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: g-sweep 2.4s ease-in-out infinite;
+}
+@keyframes g-sweep {
+  0%, 10% { transform: scaleX(0); }
+  60%, 88% { transform: scaleX(1); }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-curl, .g-bob, .g-slide, .g-updown, .g-ring, .g-in, .g-tilt, .g-wave, .g-pop, .g-pulse, .g-frame, .g-sweep {
+    animation: none;
+  }
+}
+.card-text::selection {
+  background: transparent;
+}
